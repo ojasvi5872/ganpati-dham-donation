@@ -69,6 +69,8 @@ h3{font-size:17px;margin:2px 0 4px}
 .copy:hover{background:#fdeccc}
 .tag-static{font-size:13px;font-weight:700;color:var(--green);margin-top:auto}
 
+[hidden]{display:none!important}
+.bank-open-wrap{margin-top:18px;text-align:center}
 .notice{padding:13px 16px;border-radius:14px;background:#fff4dd;border:1px solid #f0d59b;font-size:14px;line-height:1.7;margin-top:16px;color:#5a3517}
 .notice::before{content:"ℹ️ ";}
 
@@ -118,14 +120,14 @@ footer{text-align:center;padding:10px 16px 30px;color:#806f60;font-size:13px}
     </div>
   </div>
   <div class="actions">
-    <a class="btn btn-donate btn-big" href="upi://pay?pa=shriganpatidhamsog@upi&amp;pn=MSSHRIGANPATISURSAGARSEWATRUST&amp;cu=INR">UPI से सहयोग करें / Donate via UPI</a>
+    <a class="btn btn-donate btn-big" href="upi://pay?pa=shriganpatidhamsurat.82464382@hdfcbank&amp;pn=SHRI%20GANPATI%20DHAM%20SURAT&amp;mc=8661&amp;cu=INR">UPI से सहयोग करें / Donate via UPI</a>
   </div>
 </section>
 
 <main class="wrap">
   <nav class="nav-pills" aria-label="पेज सेक्शन">
     <a href="#upi">UPI / QR</a>
-    <a href="#bank-transfer">बैंक विवरण</a>
+    <a href="#bank-transfer" class="bank-toggle">बैंक विवरण</a>
     <a href="#connect">सोशल मीडिया</a>
   </nav>
 
@@ -136,7 +138,7 @@ footer{text-align:center;padding:10px 16px 30px;color:#806f60;font-size:13px}
 
     <div class="amounts" aria-label="राशि चुनें">
       <span>सुझाई गई राशि:</span>
-      <a class="chip" href="upi://pay?pa=shriganpatidhamsog@upi&amp;pn=MSSHRIGANPATISURSAGARSEWATRUST&amp;cu=INR&amp;am=101">₹101</a><a class="chip" href="upi://pay?pa=shriganpatidhamsog@upi&amp;pn=MSSHRIGANPATISURSAGARSEWATRUST&amp;cu=INR&amp;am=501">₹501</a><a class="chip" href="upi://pay?pa=shriganpatidhamsog@upi&amp;pn=MSSHRIGANPATISURSAGARSEWATRUST&amp;cu=INR&amp;am=1100">₹1,100</a><a class="chip" href="upi://pay?pa=shriganpatidhamsog@upi&amp;pn=MSSHRIGANPATISURSAGARSEWATRUST&amp;cu=INR">अन्य</a>
+      <a class="chip" href="upi://pay?pa=shriganpatidhamsurat.82464382@hdfcbank&amp;pn=SHRI%20GANPATI%20DHAM%20SURAT&amp;mc=8661&amp;cu=INR&amp;am=101">₹101</a><a class="chip" href="upi://pay?pa=shriganpatidhamsurat.82464382@hdfcbank&amp;pn=SHRI%20GANPATI%20DHAM%20SURAT&amp;mc=8661&amp;cu=INR&amp;am=501">₹501</a><a class="chip" href="upi://pay?pa=shriganpatidhamsurat.82464382@hdfcbank&amp;pn=SHRI%20GANPATI%20DHAM%20SURAT&amp;mc=8661&amp;cu=INR&amp;am=1100">₹1,100</a><a class="chip" href="upi://pay?pa=shriganpatidhamsurat.82464382@hdfcbank&amp;pn=SHRI%20GANPATI%20DHAM%20SURAT&amp;mc=8661&amp;cu=INR">अन्य</a>
     </div>
 
     <div class="grid">
@@ -169,9 +171,10 @@ footer{text-align:center;padding:10px 16px 30px;color:#806f60;font-size:13px}
     </div>
 
     <div class="notice">विशेष: ऊपर दिया हरा UPI भुगतान बटन आपके UPI ऐप को खोलेगा। यदि मोबाइल पर UPI ऐप चयन नहीं खुलता, तो QR कोड स्कैन करें।</div>
+    <div class="bank-open-wrap"><button class="btn btn-outline bank-toggle" type="button">बैंक ट्रांसफर विवरण देखें</button></div>
   </section>
 
-  <section class="section" id="bank-transfer">
+  <section class="section" id="bank-transfer" hidden>
     <div class="kicker">Bank Transfer</div>
     <h2>NEFT / RTGS / IMPS</h2>
     <p class="lead">बैंक खाते में सीधे ट्रांसफर के लिए नीचे दिए गए विवरण उपयोग करें।</p>
@@ -226,10 +229,17 @@ footer{text-align:center;padding:10px 16px 30px;color:#806f60;font-size:13px}
 <footer>श्री गणपति धाम सूरतगढ़ • Donation &amp; Payment Information</footer>
 
 <div class="sticky-donate">
-  <a class="btn btn-donate" href="upi://pay?pa=shriganpatidhamsog@upi&amp;pn=MSSHRIGANPATISURSAGARSEWATRUST&amp;cu=INR">UPI से सहयोग करें</a>
+  <a class="btn btn-donate" href="upi://pay?pa=shriganpatidhamsurat.82464382@hdfcbank&amp;pn=SHRI%20GANPATI%20DHAM%20SURAT&amp;mc=8661&amp;cu=INR">UPI से सहयोग करें</a>
 </div>
 
 <script>
+document.querySelectorAll('.bank-toggle').forEach(el => el.addEventListener('click', e => {
+  e.preventDefault();
+  const sec = document.getElementById('bank-transfer');
+  sec.hidden = false;
+  sec.scrollIntoView({behavior:'smooth', block:'start'});
+}));
+
 function copyText(value){
   if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(value).then(()=>alert('कॉपी हो गया: '+value)).catch(()=>fallback(value));
@@ -242,5 +252,5 @@ function fallback(value){
 }
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6f1b2db29207fe8',t:'MTc5ODEzNzI1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f1b2db29207fe8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
